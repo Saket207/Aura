@@ -1,0 +1,252 @@
+/* ============================================================
+   AURA — Global Responsive Styles + Animation Utilities
+   Drop this into: frontend/src/aura.css
+   Import in main.jsx: import './aura.css'
+   ============================================================ */
+
+/* ── Responsive Layout Foundations ── */
+
+* { box-sizing: border-box; }
+
+:root {
+  --aura-sidebar-w: 280px;
+  --aura-panel-gap: 24px;
+  --aura-card-radius: 14px;
+  --aura-nav-h: 64px;
+}
+
+/* Main layout: sidebar + content */
+.aura-layout {
+  display: grid;
+  grid-template-columns: var(--aura-sidebar-w) 1fr;
+  grid-template-rows: var(--aura-nav-h) 1fr;
+  min-height: 100vh;
+  gap: 0;
+}
+
+.aura-navbar {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--aura-nav-h);
+}
+
+.aura-sidebar {
+  grid-column: 1;
+  grid-row: 2;
+  height: calc(100vh - var(--aura-nav-h));
+  position: sticky;
+  top: var(--aura-nav-h);
+  overflow-y: auto;
+  border-right: 0.5px solid rgba(255, 255, 255, 0.07);
+  padding: 20px 16px;
+}
+
+.aura-content {
+  grid-column: 2;
+  grid-row: 2;
+  padding: 28px 32px;
+  overflow-y: auto;
+  min-width: 0; /* prevent grid blowout */
+}
+
+/* Dashboard two-col split */
+.aura-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--aura-panel-gap);
+  align-items: start;
+}
+
+/* Results panel (GapDisplay + PathwayCard) */
+.aura-results-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--aura-panel-gap);
+  align-items: start;
+}
+
+/* Glass card — reusable */
+.aura-glass {
+  background: rgba(255, 255, 255, 0.04);
+  border: 0.5px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--aura-card-radius);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 22px 24px;
+}
+
+/* Skill chip row wrap */
+.aura-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ── Responsive Breakpoints ── */
+
+/* Tablet: 768px–1100px → collapse sidebar, stack results */
+@media (max-width: 1100px) {
+  .aura-results-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .aura-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .aura-sidebar {
+    display: none; /* controlled by JS toggle */
+    position: fixed;
+    top: var(--aura-nav-h);
+    left: 0;
+    width: 280px;
+    height: calc(100vh - var(--aura-nav-h));
+    z-index: 90;
+    background: #0f0c29;
+    border-right: 0.5px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .aura-sidebar.open {
+    display: block;
+  }
+
+  .aura-sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 80;
+  }
+
+  .aura-sidebar-overlay.open {
+    display: block;
+  }
+
+  .aura-content {
+    grid-column: 1;
+    padding: 20px 16px;
+  }
+
+  .aura-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile: under 480px → tighter spacing */
+@media (max-width: 480px) {
+  :root {
+    --aura-nav-h: 56px;
+  }
+
+  .aura-glass {
+    padding: 16px 16px;
+    border-radius: 12px;
+  }
+
+  .aura-content {
+    padding: 14px 12px;
+  }
+
+  /* Score ring: smaller */
+  .aura-score-ring-wrap {
+    transform: scale(0.85);
+    transform-origin: left center;
+  }
+
+  /* Pathway phase card header: vertical stack on very small */
+  .aura-phase-header {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+}
+
+/* ── Page Transition Wrapper ── */
+.aura-page-enter {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.aura-page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.aura-page-exit {
+  opacity: 1;
+}
+.aura-page-exit-active {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+/* ── Scrollbars ── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.22); }
+
+/* ── Navbar mobile burger button ── */
+.aura-burger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 900px) {
+  .aura-burger { display: flex; align-items: center; }
+}
+
+/* ── Upload panel drag drop mobile ── */
+.aura-upload-zone {
+  min-height: 140px;
+  border: 1.5px dashed rgba(132, 94, 247, 0.35);
+  border-radius: var(--aura-card-radius);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 16px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.aura-upload-zone:hover,
+.aura-upload-zone.drag-over {
+  border-color: rgba(132, 94, 247, 0.7);
+  background: rgba(132, 94, 247, 0.06);
+}
+
+/* ── History card layout ── */
+.aura-history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 480px) {
+  .aura-history-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Global Background ── */
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  font-family: 'Sora', sans-serif;
+  color: #fff;
+}
+
+/* ── Spin animation ── */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:0.6} 50%{transform:scale(1.1);opacity:1} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }

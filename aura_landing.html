@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AURA — Adaptive User Role Assistant</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080e1a;
+      --cyan: #00d4ff;
+      --teal: #22e5c8;
+      --sky: #0ea5e9;
+      --text: #e8f4ff;
+      --text-muted: rgba(232, 244, 255, 0.52);
+      --glass-bg: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(0, 212, 255, 0.1);
+      --glass-border-hover: rgba(0, 212, 255, 0.22);
+      --font-body: 'Sora', sans-serif;
+      --font-serif: 'DM Serif Display', serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.2); border-radius: 4px; }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 { font-weight: normal; }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 50px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      margin-bottom: 24px;
+    }
+    em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--cyan);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    p.muted { color: var(--text-muted); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+    .btn-cyan {
+      background-color: var(--cyan);
+      color: #05111f;
+      border: none;
+      box-shadow: 0 4px 14px rgba(0,212,255,0.2);
+    }
+    .btn-cyan:hover {
+      box-shadow: 0 6px 20px rgba(0,212,255,0.4);
+      transform: translateY(-2px);
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--glass-border-hover);
+      color: var(--text-muted);
+    }
+    .btn-ghost:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    /* Glass Cards */
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+    }
+    .glass-card:hover {
+      border-color: var(--glass-border-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Animated Logo */
+    .logo-anim {
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 1px;
+      display: flex;
+    }
+    .logo-anim span {
+      color: rgba(232,244,255,0.28);
+      animation-duration: 3.2s;
+      animation-iteration-count: infinite;
+      animation-timing-function: linear;
+    }
+    .logo-anim .l-a1 { animation-name: glowA1; }
+    .logo-anim .l-u  { animation-name: glowU; }
+    .logo-anim .l-r  { animation-name: glowR; }
+    .logo-anim .l-a2 { animation-name: glowA2; }
+
+    @keyframes glowA1 {
+      0%, 25% { color: var(--cyan); text-shadow: 0 0 12px var(--cyan), 0 0 28px rgba(0,212,255,0.5); }
+      25.01%, 100% { color: rgba(232,244,255,0.28); text-shadow: none; }
+    }
+    @keyframes glowU {
+      0%, 24.99% { color: rgba(232,244,255,0.28); text-shadow: none; }
+      25%, 37.5% { color: var(--cyan); text-shadow: 0 0 12px var(--cyan), 0 0 28px rgba(0,212,255,0.5); }
+      37.51%, 100% { color: rgba(232,244,255,0.28); text-shadow: none; }
+    }
+    @keyframes glowR {
+      0%, 37.49% { color: rgba(232,244,255,0.28); text-shadow: none; }
+      37.5%, 50% { color: var(--cyan); text-shadow: 0 0 12px var(--cyan), 0 0 28px rgba(0,212,255,0.5); }
+      50.01%, 100% { color: rgba(232,244,255,0.28); text-shadow: none; }
+    }
+    @keyframes glowA2 {
+      0%, 49.99% { color: rgba(232,244,255,0.28); text-shadow: none; }
+      50%, 62.5% { color: var(--cyan); text-shadow: 0 0 12px var(--cyan), 0 0 28px rgba(0,212,255,0.5); }
+      62.51%, 100% { color: rgba(232,244,255,0.28); text-shadow: none; }
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0,212,255,0.1);
+      background: rgba(8, 14, 26, 0.8);
+      padding: 16px 0;
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-left { display: flex; align-items: center; gap: 12px; }
+    .nav-logo-mark {
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--cyan), var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      color: #080e1a; font-weight: 800; font-size: 18px;
+    }
+    .nav-logo-text { display: flex; flex-direction: column; }
+    .nav-tagline { font-size: 9px; color: var(--text-muted); letter-spacing: 0.5px; text-transform: uppercase; }
+    
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a { font-size: 13px; font-weight: 600; color: var(--text-muted); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    
+    .nav-right { display: flex; gap: 12px; align-items: center; }
+
+    /* Hero */
+    .hero { margin: 80px 0; animation: fadeUp 0.7s ease forwards; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+    
+    .hero-left p { font-size: 18px; margin-bottom: 32px; max-width: 480px; }
+    .hero-buttons { display: flex; gap: 16px; margin-bottom: 40px; }
+    .trust-row { display: flex; align-items: center; gap: 16px; }
+    .avatars { display: flex; }
+    .avatars div { width: 32px; height: 32px; border-radius: 50%; background: var(--glass-bg); border: 2px solid var(--bg); margin-left: -10px; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+    .avatars div:first-child { margin-left: 0; }
+    .trust-text { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+
+    .browser-mock {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+    }
+    .browser-chrome {
+      background: rgba(255,255,255,0.02);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 12px 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot:nth-child(1) { background: #ff5f56; }
+    .dot:nth-child(2) { background: #ffbd2e; }
+    .dot:nth-child(3) { background: #27c93f; }
+    .url-bar { flex: 1; height: 24px; background: rgba(0,0,0,0.2); border-radius: 4px; border: 1px solid rgba(255,255,255,0.05); }
+    
+    .mock-content { padding: 32px; }
+    .mock-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .mock-role { font-size: 18px; font-weight: 700; color: var(--text); }
+    .mock-ring { width: 60px; height: 60px; border-radius: 50%; border: 4px solid var(--cyan); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: var(--cyan); }
+    .mock-bar { height: 8px; border-radius: 4px; display: flex; overflow: hidden; margin-bottom: 24px; }
+    .mb-g { background: #10b981; width: 40%; }
+    .mb-a { background: #f59e0b; width: 30%; }
+    .mb-r { background: #ef4444; width: 30%; }
+    .mock-chips { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+    .m-chip { font-size: 11px; padding: 4px 10px; border-radius: 20px; font-weight: 600; border: 1px solid; }
+    .mc-r { color: #ef4444; border-color: rgba(239,68,68,0.3); background: rgba(239,68,68,0.05); }
+    .mc-a { color: #f59e0b; border-color: rgba(245,158,11,0.3); background: rgba(245,158,11,0.05); }
+    .mc-c { color: var(--cyan); border-color: rgba(0,212,255,0.3); background: rgba(0,212,255,0.05); }
+    
+    .chk-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; padding: 12px; border-radius: 8px; background: rgba(255,255,255,0.02); }
+    .chk { width: 16px; height: 16px; border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; }
+    .chk-label { flex: 1; font-size: 13px; font-weight: 600; }
+    .chk-badge { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,0.1); }
+
+    /* Tech Logos */
+    .tech-bar { display: flex; justify-content: space-between; align-items: center; padding: 40px 0; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); color: var(--text-muted); font-size: 14px; font-weight: 700; flex-wrap: wrap; gap: 24px; }
+    
+    /* Stats */
+    .stats-strip { display: grid; grid-template-columns: repeat(4, 1fr); padding: 60px 0; text-align: center; }
+    .stat-cell { border-right: 1px solid rgba(0,212,255,0.1); }
+    .stat-cell:last-child { border-right: none; }
+    .stat-val { font-family: var(--font-serif); font-size: 38px; color: var(--text); }
+    .val-accent { color: var(--cyan); }
+    .stat-label { font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    @media (max-width: 768px) { .stats-strip { grid-template-columns: 1fr 1fr; gap: 32px 0; } .stat-cell:nth-child(2) { border-right: none; } }
+
+    /* Acronym */
+    .section-wrap { padding: 100px 0; }
+    .acronym-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .acr-card { padding: 32px 24px; text-align: center; }
+    .acr-letter { font-family: var(--font-serif); font-size: 56px; color: var(--cyan); line-height: 1; margin-bottom: 16px; text-shadow: 0 0 20px rgba(0,212,255,0.3); }
+    .acr-word { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+    .acr-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+    @media (max-width: 900px) { .acronym-grid { grid-template-columns: 1fr 1fr; } }
+
+    /* How it works */
+    .hiw-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; position: relative; }
+    .hiw-card { padding: 40px 32px; text-align: left; }
+    .hiw-num { font-family: var(--font-serif); font-size: 48px; color: rgba(255,255,255,0.1); margin-bottom: 16px; line-height: 1; }
+    .hiw-title { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+    
+    .arrow-conn { position: absolute; top: 50%; width: 32px; height: 32px; background: var(--bg); border: 1px solid var(--cyan); color: var(--cyan); border-radius: 50%; display: flex; align-items: center; justify-content: center; transform: translateY(-50%) translateX(-50%); z-index: 2; font-size: 14px; }
+    .a-1 { left: 33.33%; }
+    .a-2 { left: 66.66%; }
+    @media (max-width: 800px) { .hiw-grid { grid-template-columns: 1fr; } .arrow-conn { display: none; } }
+
+    /* Features Grid */
+    .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .feat-card { padding: 32px; display: flex; flex-direction: column; }
+    .feat-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+    .feat-title { font-size: 16px; font-weight: 700; margin-bottom: 12px; color: var(--text); }
+    .feat-desc { font-size: 13px; color: var(--text-muted); flex: 1; margin-bottom: 24px; }
+    .feat-footer { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 16px; }
+    .f-dot { width: 8px; height: 8px; border-radius: 50%; }
+    @media (max-width: 900px) { .feat-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .feat-grid { grid-template-columns: 1fr; } }
+
+    /* CTA */
+    .cta-box { text-align: center; padding: 80px 40px; }
+    .cta-box h2 { font-size: 44px; margin-bottom: 16px; }
+    .cta-box p { color: var(--text-muted); font-size: 18px; margin-bottom: 40px; }
+    .cta-fine { font-size: 12px; color: rgba(255,255,255,0.3); margin-top: 24px; }
+
+    /* Footer */
+    .footer { border-top: 1px solid var(--glass-border); padding: 48px 0; font-size: 13px; color: var(--text-muted); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; }
+    .footer-left { display: flex; align-items: center; gap: 16px; }
+    .footer-links { display: flex; gap: 24px; }
+    @media (max-width: 768px) { .footer-inner { flex-direction: column; gap: 16px; text-align: center; } }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <div class="nav-logo-mark">A</div>
+        <div class="nav-logo-text">
+          <div class="logo-anim">
+            <span class="l-a1">A</span>
+            <span class="l-u">U</span>
+            <span class="l-r">R</span>
+            <span class="l-a2">A</span>
+          </div>
+          <div class="nav-tagline">Adaptive User Role Assistant</div>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#">Features</a>
+        <a href="#">How it works</a>
+        <a href="#">Roadmaps</a>
+        <a href="#">About</a>
+      </div>
+      <div class="nav-right">
+        <a href="#" class="btn btn-ghost">Sign in</a>
+        <a href="#" class="btn btn-cyan">Get started free</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 1. Hero -->
+  <section class="container hero">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <span class="eyebrow">Adaptive · Intelligent · Personalized</span>
+        <h1>Know your gaps.<br><em>Own your career.</em></h1>
+        <p style="color: var(--text-muted); font-size: 20px; margin-bottom: 24px; font-weight: 300;">No guessing. Just clarity.</p>
+        <p>AURA is an AI-powered onboarding engine that instantly analyzes your resume against any job description. Utilizing deep NLP and sentence-transformers, it maps your missing skills to a curated, actionable learning pathway.</p>
+        
+        <div class="hero-buttons">
+          <a href="#" class="btn btn-cyan">Analyze my profile</a>
+          <a href="#" class="btn btn-ghost">See a sample report &rarr;</a>
+        </div>
+
+        <div class="trust-row">
+          <div class="avatars">
+            <div style="background: #1e293b; color: #fff;">A</div>
+            <div style="background: #0ea5e9; color: #000;">K</div>
+            <div style="background: #f59e0b; color: #000;">T</div>
+            <div style="background: #10b981; color: #000;">J</div>
+          </div>
+          <span class="trust-text">Trusted by 200+ users and growing</span>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="browser-mock">
+          <div class="browser-chrome">
+            <div class="dots">
+              <div class="dot"></div>
+              <div class="dot"></div>
+              <div class="dot"></div>
+            </div>
+            <div class="url-bar"></div>
+          </div>
+          <div class="mock-content">
+            <div class="mock-header">
+              <div class="mock-role">iOS Developer &middot; Swift</div>
+              <div class="mock-ring">70%</div>
+            </div>
+            <div class="mock-bar">
+              <div class="mb-g"></div>
+              <div class="mb-a"></div>
+              <div class="mb-r"></div>
+            </div>
+            <div class="mock-chips">
+              <span class="m-chip mc-r">SwiftUI</span>
+              <span class="m-chip mc-r">Core Data</span>
+              <span class="m-chip mc-a">XCTest</span>
+              <span class="m-chip mc-c">REST APIs</span>
+            </div>
+            <div class="chk-row">
+              <div class="chk"></div>
+              <div class="chk-label">Intro to SwiftUI Views</div>
+              <div class="chk-badge" style="color: #ef4444; border: 1px solid rgba(239,68,68,0.3);">High Priority</div>
+            </div>
+            <div class="chk-row">
+              <div class="chk"></div>
+              <div class="chk-label">Core Data Persistence</div>
+              <div class="chk-badge" style="color: #ef4444; border: 1px solid rgba(239,68,68,0.3);">High Priority</div>
+            </div>
+            <div class="chk-row">
+              <div class="chk"></div>
+              <div class="chk-label">Unit Testing with XCTest</div>
+              <div class="chk-badge" style="color: #f59e0b; border: 1px solid rgba(245,158,11,0.3);">Medium</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Tech Logos -->
+  <div class="container">
+    <div class="tech-bar">
+      <span>PYTHON 3</span>
+      <span>SPACY NLP</span>
+      <span>SENTENCE TRANSFORMERS</span>
+      <span>FIREBASE</span>
+      <span>REACT 18</span>
+      <span>ROADMAP.SH Data</span>
+    </div>
+  </div>
+
+  <!-- 3. Stats Strip -->
+  <section class="container">
+    <div class="stats-strip">
+      <div class="stat-cell">
+        <div class="stat-val">200<span class="val-accent">+</span></div>
+        <div class="stat-label">Skills in Taxonomy</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-val">50<span class="val-accent">+</span></div>
+        <div class="stat-label">Curated Resources/Skill</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-val">35<span class="val-accent">+</span></div>
+        <div class="stat-label">Sample Job Descriptions</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-val">&lt;5<span class="val-accent">s</span></div>
+        <div class="stat-label">Average Analysis Time</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. AURA Acronym -->
+  <section class="container section-wrap">
+    <div style="text-align: center; margin-bottom: 48px;">
+      <span class="eyebrow">The Foundation</span>
+      <h2>Core Principles</h2>
+    </div>
+    <div class="acronym-grid">
+      <div class="glass-card acr-card">
+        <div class="acr-letter">A</div>
+        <div class="acr-word">Adaptive</div>
+        <div class="acr-desc">Pathways uniquely shift and adapt to the specific context of your uploaded resume.</div>
+      </div>
+      <div class="glass-card acr-card">
+        <div class="acr-letter">U</div>
+        <div class="acr-word">User</div>
+        <div class="acr-desc">Built purely around the individual's needs, prioritizing absolute privacy and data ownership.</div>
+      </div>
+      <div class="glass-card acr-card">
+        <div class="acr-letter">R</div>
+        <div class="acr-word">Role</div>
+        <div class="acr-desc">Maps precisely against real-world roles spanning Engineering, Data, and Ops via deep taxonomy.</div>
+      </div>
+      <div class="glass-card acr-card">
+        <div class="acr-letter">A</div>
+        <div class="acr-word">Assistant</div>
+        <div class="acr-desc">Acts as your intelligent guide, providing reasoning and actionable next steps without hallucination.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. How it works -->
+  <section class="container section-wrap">
+    <div style="text-align: center; margin-bottom: 64px;">
+      <span class="eyebrow">Simple Workflow</span>
+      <h2>Three steps to your pathway</h2>
+    </div>
+    <div class="hiw-grid">
+      <div class="arrow-conn a-1">&rarr;</div>
+      <div class="arrow-conn a-2">&rarr;</div>
+
+      <div class="glass-card hiw-card">
+        <div class="hiw-num">01</div>
+        <div class="hiw-title">Upload your resume</div>
+        <p class="muted">Drag and drop your PDF or DOCX file. Our engine parses your experience securely.</p>
+      </div>
+      <div class="glass-card hiw-card">
+        <div class="hiw-num">02</div>
+        <div class="hiw-title">Paste the job description</div>
+        <p class="muted">Add a specific JD text or choose from 35+ pre-loaded tech role templates.</p>
+      </div>
+      <div class="glass-card hiw-card">
+        <div class="hiw-num">03</div>
+        <div class="hiw-title">Get your pathway</div>
+        <p class="muted">In under 5 seconds, receive your detailed skill gaps and structured learning map.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Features Grid -->
+  <section class="container section-wrap">
+    <div style="text-align: center; margin-bottom: 48px;">
+        <span class="eyebrow">Engine Architecture</span>
+        <h2><em>Built different</em> from day one</h2>
+    </div>
+    <div class="feat-grid">
+      <!-- F1 -->
+      <div class="glass-card feat-card">
+        <div class="feat-icon" style="color: var(--cyan);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+        </div>
+        <div class="feat-title">Smart Skill Extraction</div>
+        <div class="feat-desc">Natural language processing pipelines extract competencies flawlessly even from heavily formatted text.</div>
+        <div class="feat-footer">
+          <div class="f-dot" style="background: var(--cyan);"></div> spaCy NLP
+        </div>
+      </div>
+      <!-- F2 -->
+      <div class="glass-card feat-card">
+        <div class="feat-icon" style="color: var(--teal);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        </div>
+        <div class="feat-title">Semantic Gap Analysis</div>
+        <div class="feat-desc">Vector-based cosine similarity precisely calculates distance between what you know and what they need.</div>
+        <div class="feat-footer">
+          <div class="f-dot" style="background: var(--teal);"></div> Sentence Transformers
+        </div>
+      </div>
+      <!-- F3 -->
+      <div class="glass-card feat-card">
+        <div class="feat-icon" style="color: var(--sky);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+        </div>
+        <div class="feat-title">Personalized Pathway</div>
+        <div class="feat-desc">Automatically prescribes curated articles, videos, and official documentation to bridge identified gaps.</div>
+        <div class="feat-footer">
+          <div class="f-dot" style="background: var(--sky);"></div> roadmap.sh
+        </div>
+      </div>
+      <!-- F4 -->
+      <div class="glass-card feat-card">
+        <div class="feat-icon" style="color: #10b981;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+        </div>
+        <div class="feat-title">Progress Tracking</div>
+        <div class="feat-desc">Check off nodes as you complete them, and watch your comprehensive readiness score climb in real-time.</div>
+        <div class="feat-footer">
+          <div class="f-dot" style="background: #10b981;"></div> Firestore
+        </div>
+      </div>
+      <!-- F5 -->
+      <div class="glass-card feat-card">
+        <div class="feat-icon" style="color: #f59e0b;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </div>
+        <div class="feat-title">Secure Auth + History</div>
+        <div class="feat-desc">Log your sessions, review past permutations, and track your evolving capabilities over the months.</div>
+        <div class="feat-footer">
+          <div class="f-dot" style="background: #f59e0b;"></div> Firebase Auth
+        </div>
+      </div>
+      <!-- F6 -->
+      <div class="glass-card feat-card">
+        <div class="feat-icon" style="color: #f87171;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+        </div>
+        <div class="feat-title">35+ Sample JDs</div>
+        <div class="feat-desc">Don't have a JD on hand? Select from predefined profiles like Data Scientist, iOS Dev, or SRE to test the waters.</div>
+        <div class="feat-footer">
+          <div class="f-dot" style="background: #f87171;"></div> Templates
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CTA -->
+  <section class="container section-wrap" style="padding-bottom: 120px;">
+    <div class="glass-card cta-box">
+      <span class="eyebrow" style="background: rgba(0,212,255,0.1); padding: 4px 12px; border-radius: 20px;">Free · No credit card · No setup</span>
+      <h2>Ready to close the gap?</h2>
+      <p>Join the professionals using AI to navigate their learning curve intelligently.</p>
+      <div class="hero-buttons" style="justify-content: center; margin-bottom: 0;">
+        <a href="#" class="btn btn-cyan">Start free analysis</a>
+        <a href="#" class="btn btn-ghost">View sample report &rarr;</a>
+      </div>
+      <div class="cta-fine">Results in under 5 seconds &middot; No account needed to try</div>
+    </div>
+  </section>
+
+  <!-- 8. Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <div class="logo-anim" style="font-size: 16px;">
+          <span class="l-a1">A</span>
+          <span class="l-u">U</span>
+          <span class="l-r">R</span>
+          <span class="l-a2">A</span>
+        </div>
+        <span>Adaptive User Role Assistant</span>
+      </div>
+      <div style="text-align: center;">
+        &copy; 2026 AURA. Built with NLP + AI for career intelligence.
+      </div>
+      <div class="footer-links">
+        <a href="#">GitHub</a>
+        <a href="#">Privacy</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

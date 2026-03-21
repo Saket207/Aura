@@ -1,0 +1,53 @@
+Warning: Firebase Admin SDK bypassing (Service account missing): [Errno 2] No such file or directory: 'dummy.json'
+Traceback (most recent call last):
+  File "c:\Users\asus\OneDrive\Desktop\AURA-Adaptive-User-Role-Assistant-\backend\app.py", line 21, in <module>
+    from firestore_client import save_analysis, get_history, get_analysis
+  File "c:\Users\asus\OneDrive\Desktop\AURA-Adaptive-User-Role-Assistant-\backend\firestore_client.py", line 4, in <module>
+    from firebase_admin import firestore
+  File "C:\Users\asus\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\firebase_admin\firestore.py", line 27, in <module>
+    from google.cloud import firestore
+  File "C:\Users\asus\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\google\cloud\firestore\__init__.py", line 18, in <module>
+    from google.cloud.firestore_v1 import gapic_version as package_version
+  File "C:\Users\asus\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\google\cloud\firestore_v1\__init__.py", line 25, in <module>
+    from google.cloud.firestore_v1._helpers import (
+    ...<5 lines>...
+    )
+  File "C:\Users\asus\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\google\cloud\firestore_v1\_helpers.py", line 36, in <module>
+    from google.api_core import gapic_v1
+  File "C:\Users\asus\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\google\api_core\__init__.py", line 40, in <module>
+    check_python_version(package="google.api_core")
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\asus\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\google\api_core\_python_version_support.py", line 210, in check_python_version
+    package_label, _ = _get_distribution_and_import_packages(package)
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\asus\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\google\api_core\_python_version_support.py", line 189, in _get_distribution_and_import_packages
+    distribution_package = _get_pypi_package_name(import_package)
+  File "C:\Users\asus\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\google\api_core\_python_version_support.py", line 171, in _get_pypi_package_name
+    module_to_distributions = metadata.packages_distributions()
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3312.0_x64__qbz5n2kfra8p0\Lib\importlib\metadata\__init__.py", line 1045, in packages_distributions
+    for pkg in _top_level_declared(dist) or _top_level_inferred(dist):
+                                            ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3312.0_x64__qbz5n2kfra8p0\Lib\importlib\metadata\__init__.py", line 1088, in _top_level_inferred
+    opt_names = set(map(_get_toplevel_name, always_iterable(dist.files)))
+                                                            ^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3312.0_x64__qbz5n2kfra8p0\Lib\importlib\metadata\__init__.py", line 533, in files
+    return skip_missing_files(
+        make_files(
+    ...<3 lines>...
+        )
+    )
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3312.0_x64__qbz5n2kfra8p0\Lib\importlib\metadata\_functools.py", line 102, in wrapper
+    return func(param, *args, **kwargs)
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3312.0_x64__qbz5n2kfra8p0\Lib\importlib\metadata\__init__.py", line 531, in skip_missing_files
+    return list(filter(lambda path: path.locate().exists(), package_paths))
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3312.0_x64__qbz5n2kfra8p0\Lib\importlib\metadata\__init__.py", line 531, in <lambda>
+    return list(filter(lambda path: path.locate().exists(), package_paths))
+                                    ~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3312.0_x64__qbz5n2kfra8p0\Lib\pathlib\_abc.py", line 450, in exists
+    self.stat(follow_symlinks=follow_symlinks)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3312.0_x64__qbz5n2kfra8p0\Lib\pathlib\_local.py", line 515, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+^C

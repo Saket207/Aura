@@ -1,0 +1,23 @@
+# Firebase — NEVER commit this
+firebase-service-account.json
+dummy.json
+backend/dummy.json
+backend/local_history.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.env
+backend/.env
+
+# Node
+node_modules/
+dist/
+.env.local
+frontend/.env.local
+
+# OS
+.DS_Store
+Thumbs.db
