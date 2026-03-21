@@ -18,7 +18,11 @@
 
 ## 📽️ Demo
 
-> [!TIP]
+> 
+
+https://github.com/user-attachments/assets/0aa46193-5aa1-427f-bdeb-38553e046b6e
+
+
 > **View AURA in action!** Replace the placeholder below with your project's demo video or GIF link.
 
 <div align="center">
