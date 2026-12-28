@@ -2,7 +2,6 @@
 
 # 🌟 AURA — AI-Adaptive Onboarding Engine
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![React](https://img.shields.io/badge/Frontend-React%2018-blue?logo=react)](https://reactjs.org/)
 [![Flask](https://img.shields.io/badge/Backend-Flask-lightgrey?logo=flask)](https://flask.palletsprojects.com/)
 [![Firebase](https://img.shields.io/badge/Database-Firebase-orange?logo=firebase)](https://firebase.google.com/)
@@ -18,17 +17,9 @@
 
 ## 📽️ Demo
 
-> 
-
 https://github.com/user-attachments/assets/0aa46193-5aa1-427f-bdeb-38553e046b6e
 
-
-> **View AURA in action!** Replace the placeholder below with your project's demo video or GIF link.
-
-<div align="center">
-  <img src="https://via.placeholder.com/800x450.png?text=AURA+Demo+Video+Placeholder" alt="AURA Demo Video" width="800">
-  <p><i>Watch how AURA analyzes a resume and generates a personalized learning pathway in seconds.</i></p>
-</div>
+*AURA analyses a resume and builds a personal learning roadmap.*
 
 ---
 
@@ -110,6 +101,10 @@ npm run dev
 ```
 
 
+---
+
+## 🏆 How it met the hackathon criteria
+
 | Criterion | Weight | How AURA Addresses It |
 |-----------|--------|-----------------------|
 | Technical Sophistication | 20% | Local sentence-transformer embeddings + severity scoring via cosine similarity — real ML, not an API wrapper |
@@ -124,13 +119,7 @@ npm run dev
 
 ## Team
 
-Built with ❤️ for the IISc Hackathon.
-
-| Member | Role | Ownership |
-|--------|------|-----------|
-| Member A | Frontend — React UI | `frontend/` |
-| Member B | Backend — Flask API + DevOps | `backend/app.py`, `parser.py`, `firestore_client.py`, `catalog.json`, `Dockerfile` |
-| Member C | ML Pipeline | `backend/ml/` |
+Built by a student team for the IISc Hackathon.
 
 ---
 
